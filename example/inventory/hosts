@@ -1,0 +1,1 @@
+# In order for ansible-playbook to example example/inventory/ as a valid inventory source, this otherwise empty file must exist

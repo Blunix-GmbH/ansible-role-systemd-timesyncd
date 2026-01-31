@@ -1,0 +1,25 @@
+- name: install package systemd-timesyncd
+  apt:
+    name: systemd-timesyncd
+    state: present
+
+- name: set timezone to {{ systemd_timesyncd_timezone }}
+  shell: |
+    timedatectl set-timezone "{{ systemd_timesyncd_timezone }}"
+  args:
+    executable: /bin/bash
+
+- name: template /etc/systemd/timesyncd.conf.d/99-blunix.conf
+  template:
+    src: templates/etc/systemd/timesyncd.conf.d/99-blunix.conf.j2
+    dest: /etc/systemd/timesyncd.conf.d/99-blunix.conf
+    owner: root
+    group: root
+    mode: 0644
+  notify: restart systemd-timesyncd
+
+- name: remove /etc/systemd/timesyncd.conf.d/hetzner.conf
+  file:
+    state: absent
+    path: /etc/systemd/timesyncd.conf.d/hetzner.conf
+  notify: restart systemd-timesyncd

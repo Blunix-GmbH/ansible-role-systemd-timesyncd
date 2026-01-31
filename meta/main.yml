@@ -1,0 +1,11 @@
+galaxy_info:
+  author: Blunix GmbH
+  description: Configure systemd-timesyncd NTP servers and timezone on Debian 13/trixie.
+  license: Apache-2.0
+  min_ansible_version: "2.20.0"
+  platforms:
+    - name: Debian
+      versions:
+        - trixie
+
+dependencies: []

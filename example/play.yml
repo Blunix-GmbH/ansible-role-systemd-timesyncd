@@ -1,0 +1,5 @@
+- name: configure systemd-timesyncd
+  hosts: all
+
+  roles:
+    - role: ansible-role-systemd-timesyncd

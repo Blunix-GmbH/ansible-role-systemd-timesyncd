@@ -1,0 +1,8 @@
+# IONOS NTP servers (mandatory)
+systemd_timesyncd_ntp_servers:
+  - ntp.ionos.com
+
+# Fallback: provider list then upstream
+systemd_timesyncd_fallback_ntp_servers:
+  - ntp.ubuntu.com
+  - time-a-g.nist.gov

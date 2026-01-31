@@ -1,0 +1,7 @@
+# {{ ansible_managed }}
+#
+# NTP servers (inventory: systemd_timesyncd_ntp_servers)
+# Fallback NTP servers (inventory: systemd_timesyncd_fallback_ntp_servers)
+[Time]
+NTP={{ systemd_timesyncd_ntp_servers | join(' ') }}
+FallbackNTP={{ (systemd_timesyncd_fallback_ntp_servers) | join(' ') }}

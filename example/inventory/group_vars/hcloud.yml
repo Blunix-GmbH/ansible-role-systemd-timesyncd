@@ -1,0 +1,10 @@
+# Hetzner (hcloud) NTP servers (mandatory)
+systemd_timesyncd_ntp_servers:
+  - ntp1.hetzner.de
+  - ntp2.hetzner.com
+  - ntp3.hetzner.net
+
+# Fallback: provider list then upstream
+systemd_timesyncd_fallback_ntp_servers:
+  - ntp.ubuntu.com
+  - time-a-g.nist.gov

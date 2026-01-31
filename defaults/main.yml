@@ -1,0 +1,2 @@
+# Default timezone applied via timedatectl
+systemd_timesyncd_timezone: Europe/Berlin
