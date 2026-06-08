@@ -9,6 +9,11 @@
   args:
     executable: /bin/bash
 
+- name: create directory /etc/systemd/timesyncd.conf.d
+  file:
+    state: directory
+    path: /etc/systemd/timesyncd.conf.d
+
 - name: template /etc/systemd/timesyncd.conf.d/99-blunix.conf
   template:
     src: templates/etc/systemd/timesyncd.conf.d/99-blunix.conf.j2
